@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Ibu Nifas - Deteksi Dini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .cover h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.2);
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #2196F3;
+        }
+
+        .question h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .question-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option label {
+            display: block;
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: normal;
+        }
+
+        .option input[type="radio"]:checked + label {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+            transform: scale(1.05);
+        }
+
+        .kf-info {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .kf-info h3 {
+            margin-bottom: 15px;
+        }
+
+        .kf-definition {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .safe {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2em;
+            margin: 30px 0;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f1f2f6;
+            border-radius: 15px;
+            padding: 5px;
+            margin: 20px 0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab.active {
+            background: #2196F3;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .materi-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .materi-section h3 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+
+        .materi-section h4 {
+            color: #555;
+            margin: 20px 0 10px 0;
+        }
+
+        .materi-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .materi-section li {
+            margin-bottom: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2196F3, #1976D2);
+            transition: width 0.5s ease;
+        }
+
+        .admin-section {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .result-export {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .cover h1 {
+                font-size: 2em;
+            }
+            
+            .question-options {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover Page -->
+        <div id="cover-page" class="card">
+            <div class="cover">
+                <h1>🤱 Monitoring Ibu Nifas</h1>
+                <p>Aplikasi Deteksi Dini Kesehatan Ibu Nifas Selama 40 Hari</p>
+                <p>Mari bersama-sama memantau kesehatan Anda untuk masa pemulihan yang optimal</p>
+                <button class="btn" onclick="startApplication()">Klik untuk Mulai</button>
+            </div>
+        </div>
+
+        <!-- Form Data Ibu -->
+        <div id="form-page" class="card hidden">
+            <h2 style="text-align: center; color: #2196F3; margin-bottom: 30px;">Data Ibu Nifas</h2>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label for="tanggal-persalinan">Tanggal Persalinan:</label>
+                <input type="date" id="tanggal-persalinan">
+            </div>
+            <button class="btn btn-success" onclick="submitForm()">Lanjutkan</button>
+        </div>
+
+        <!-- Pilihan KF -->
+        <div id="kf-page" class="card hidden">
+            <h2 style="text-align: center; color: #2196F3; margin-bottom: 20px;">Kunjungan Nifas (KF)</h2>
+            <div id="durasi-nifas" class="kf-info"></div>
+            
+            <div class="question">
+                <h4>Pilih kunjungan nifas yang sesuai:</h4>
+                <div class="question-options">
+                    <div class="option">
+                        <input type="radio" id="kf1" name="kf" value="KF1">
+                        <label for="kf1">KF 1</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="kf2" name="kf" value="KF2">
+                        <label for="kf2">KF 2</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="kf3" name="kf" value="KF3">
+                        <label for="kf3">KF 3</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="kf4" name="kf" value="KF4">
+                        <label for="kf4">KF 4</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kf-explanation" class="kf-info">
+                <h3>Penjelasan Kunjungan Nifas:</h3>
+                <div class="kf-definition">
+                    <strong>KF 1 (6 jam - 3 hari):</strong> Pemeriksaan awal untuk memastikan tidak ada perdarahan, kontraksi rahim baik, dan mulai proses menyusui.
+                </div>
+                <div class="kf-definition">
+                    <strong>KF 2 (4-28 hari):</strong> Pemeriksaan lanjutan untuk memantau penyembuhan, produksi ASI, dan deteksi dini komplikasi.
+                </div>
+                <div class="kf-definition">
+                    <strong>KF 3 (29-42 hari):</strong> Evaluasi pemulihan fisik dan psikologis, konseling KB, dan persiapan akhir masa nifas.
+                </div>
+                <div class="kf-definition">
+                    <strong>KF 4 (Kontrol tambahan):</strong> Kunjungan tambahan jika diperlukan berdasarkan kondisi khusus ibu.
+                </div>
+            </div>
+            
+            <button class="btn btn-success" onclick="selectKF()">Lanjutkan</button>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-page" class="card hidden">
+            <h2 style="text-align: center; color: #2196F3;">Monitoring Kesehatan Ibu Nifas</h2>
+            <div id="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('pemeriksaan')">Periksa Kondisi</div>
+                <div class="tab" onclick="showTab('materi')">Materi Nifas & Bayi</div>
+            </div>
+
+            <!-- Tab Pemeriksaan -->
+            <div id="pemeriksaan-tab" class="tab-content active">
+                <div id="questionnaire"></div>
+                <button id="submit-btn" class="btn btn-success" onclick="submitQuestionnaire()" style="display: none;">Kirim Hasil Pemeriksaan</button>
+            </div>
+
+            <!-- Tab Materi -->
+            <div id="materi-tab" class="tab-content">
+                <div class="materi-section">
+                    <h3>Masa Nifas (Puerperium)</h3>
+                    <p>Masa nifas adalah masa setelah ibu melahirkan, dimulai sejak bayi lahir sampai kira-kira 6 minggu (42 hari). Pada masa ini, tubuh ibu mengalami banyak perubahan, baik fisik maupun emosional, untuk kembali seperti sebelum hamil.</p>
+                    
+                    <h4>I. Tanda-Tanda Bahaya Fisik pada Masa Nifas</h4>
+                    <ul>
+                        <li><strong>Perdarahan Berlebihan:</strong> Pembalut penuh dalam waktu <1 jam, darah berbau busuk, keluar gumpalan besar.</li>
+                        <li><strong>Demam Tinggi:</strong> Suhu tubuh >38°C selama 2 hari berturut-turut pada 10 hari pertama.</li>
+                        <li><strong>Nyeri Hebat:</strong> Nyeri di perut bawah atau luka jahitan yang semakin parah.</li>
+                        <li><strong>Masalah Payudara:</strong> Payudara merah, bengkak, panas, sangat nyeri.</li>
+                        <li><strong>Sakit Kepala Berat:</strong> Disertai gangguan penglihatan dan bengkak.</li>
+                    </ul>
+
+                    <h4>II. Tanda-Tanda Bahaya Psikologis</h4>
+                    <ul>
+                        <li><strong>Baby Blues:</strong> Mudah sedih, menangis, cemas (hari 3-10, hilang dalam 2 minggu).</li>
+                        <li><strong>Depresi Postpartum:</strong> Sedih berlarut >2 minggu, kehilangan minat, sulit merawat bayi.</li>
+                    </ul>
+
+                    <h4>III. Nutrisi Ibu Nifas</h4>
+                    <ul>
+                        <li><strong>Energi:</strong> Tambahan ±500 kalori/hari untuk menyusui</li>
+                        <li><strong>Protein:</strong> Ikan, ayam, telur, tahu, tempe untuk penyembuhan</li>
+                        <li><strong>Zat Besi:</strong> Daging merah, hati ayam, bayam untuk mencegah anemia</li>
+                        <li><strong>Kalsium:</strong> Susu, keju, ikan teri untuk kesehatan tulang</li>
+                        <li><strong>Cairan:</strong> 2-3 liter air per hari</li>
+                    </ul>
+
+                    <h4>IV. Perawatan Bayi Baru Lahir</h4>
+                    <ul>
+                        <li><strong>Kehangatan:</strong> Kontak kulit ke kulit, hindari ruangan dingin</li>
+                        <li><strong>Tali Pusat:</strong> Jaga kering dan bersih, lepas sendiri 7-14 hari</li>
+                        <li><strong>ASI Eksklusif:</strong> Hanya ASI sampai 6 bulan, 8-12 kali sehari</li>
+                        <li><strong>Kebersihan:</strong> Mandi dengan air hangat, ganti popok rutin</li>
+                        <li><strong>Tidur:</strong> Posisi telentang, 16-20 jam/hari</li>
+                        <li><strong>Imunisasi:</strong> Hepatitis B (0-24 jam), BCG (1 bulan), Polio</li>
+                    </ul>
+
+                    <h4>V. Tanda Bahaya pada Bayi</h4>
+                    <ul>
+                        <li>Tidak mau menyusu</li>
+                        <li>Kuning pada kulit sampai telapak tangan/kaki</li>
+                        <li>Napas cepat atau sesak</li>
+                        <li>Demam atau tubuh dingin</li>
+                        <li>Kejang atau lemas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results-page" class="card hidden">
+            <h2 style="text-align: center; color: #2196F3; margin-bottom: 30px;">Hasil Pemeriksaan</h2>
+            <div id="results-content"></div>
+            <div class="quote" id="motivational-quote"></div>
+            <button class="btn" onclick="finishSession()">Akhiri Sesi</button>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="admin-section hidden">
+            <h3>Panel Admin - Data Monitoring</h3>
+            <p>Data hasil pemeriksaan untuk dikirim ke: hariantipertiwi6@gmail.com</p>
+            <div class="result-export" id="export-data"></div>
+            <button class="btn" onclick="copyToClipboard()">Salin Data</button>
+        </div>
+    </div>
+
+    <script>
+        let userData = {};
+        let currentQuestions = [];
+        let answers = {};
+        let currentQuestionIndex = 0;
+
+        const questions = {
+            KF1: [
+                "Apakah darah nifas ibu tergolong banyak?",
+                "Apakah darah nifas ibu berbau?",
+                "Apakah berwarna tidak normal darah nifas ibu?",
+                "Apakah darah keluar sangat banyak, lebih dari 2 pembalut penuh dalam 1 jam?",
+                "Apakah ada gumpalan darah besar yang keluar?",
+                "Apakah ibu mengalami demam atau merasa menggigil?",
+                "Apakah ada nyeri hebat pada perut bagian bawah?",
+                "Apakah ibu merasa pusing, lemas, atau berdebar-debar?",
+                "Apakah ASI sudah keluar dengan lancar?",
+                "Apakah ada perdarahan banyak mendadak?"
+            ],
+            KF2: [
+                "Apakah darah nifas ibu tergolong banyak?",
+                "Apakah darah nifas berbau tidak sedap?",
+                "Apakah ada nyeri, bengkak, atau kemerahan pada payudara?",
+                "Apakah ibu bisa tidur dan istirahat dengan baik?",
+                "Apakah ibu merasakan nyeri berlebihan di perineum atau bekas operasi sesar?",
+                "Apakah ibu mengalami kesulitan saat berkemih?",
+                "Apakah ada rasa nyeri atau panas saat buang air kecil?",
+                "Apakah ibu sudah bisa buang air besar dengan lancar?",
+                "Apakah ASI sudah keluar dengan lancar?",
+                "Apakah ibu merasa puting lecet, bengkak, atau nyeri saat menyusui?",
+                "Apakah bayi bisa menyusu dengan baik?",
+                "Apakah ibu merasa sedih berlebihan, mudah menangis, atau tidak bersemangat?",
+                "Apakah ada bau busuk dari lokia?"
+            ],
+            KF3: [
+                "Apakah darah nifas masih keluar dalam jumlah normal?",
+                "Apakah ibu sudah merasa pulih secara fisik?",
+                "Apakah ibu merasa cemas atau takut berlebihan merawat bayinya?",
+                "Apakah ibu membutuhkan bantuan keluarga dalam merawat bayi?",
+                "Apakah ada nyeri kepala hebat, penglihatan kabur, atau bengkak pada wajah/tangan?",
+                "Apakah ibu merasa sangat lemah sampai sulit beraktivitas?",
+                "Apakah proses menyusui sudah berjalan dengan baik?",
+                "Apakah ibu sudah siap untuk aktivitas normal?",
+                "Apakah ada keluhan lain yang mengganggu?",
+                "Apakah ibu sudah mendapat informasi tentang KB?"
+            ],
+            KF4: [
+                "Apakah masih ada keluhan khusus yang perlu ditangani?",
+                "Apakah kondisi fisik ibu sudah sepenuhnya pulih?",
+                "Apakah kondisi psikologis ibu sudah stabil?",
+                "Apakah ada masalah dalam pemberian ASI?",
+                "Apakah bayi tumbuh dengan baik?",
+                "Apakah ibu memerlukan konsultasi tambahan?",
+                "Apakah ada rencana kehamilan selanjutnya?",
+                "Apakah ibu sudah memahami perawatan berkelanjutan?"
+            ]
+        };
+
+        const motivationalQuotes = [
+            "Setiap ibu adalah pahlawan. Masa nifas adalah bagian dari perjalanan mulia Anda sebagai seorang ibu. Tetap semangat dan jaga kesehatan!",
+            "Tubuh Anda telah melakukan keajaiban melahirkan. Berikan waktu dan kasih sayang untuk pemulihan. Anda luar biasa!",
+            "Masa nifas adalah masa penyembuhan. Seperti bunga yang mekar setelah hujan, Anda akan kembali kuat dan bersinar.",
+            "Menjadi ibu baru adalah tantangan dan berkah. Percayalah pada diri sendiri, Anda mampu melewati masa ini dengan baik.",
+            "Setiap hari adalah langkah menuju pemulihan. Bersabarlah dengan diri sendiri dan nikmati momen berharga bersama buah hati."
+        ];
+
+        function startApplication() {
+            document.getElementById('cover-page').classList.add('hidden');
+            document.getElementById('form-page').classList.remove('hidden');
+        }
+
+        function submitForm() {
+            const nama = document.getElementById('nama').value;
+            const tanggalPersalinan = document.getElementById('tanggal-persalinan').value;
+            
+            if (!nama || !tanggalPersalinan) {
+                alert('Mohon lengkapi semua data!');
+                return;
+            }
+            
+            userData.nama = nama;
+            userData.tanggalPersalinan = tanggalPersalinan;
+            
+            // Hitung durasi nifas
+            const today = new Date();
+            const birthDate = new Date(tanggalPersalinan);
+            const diffTime = today - birthDate;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            userData.hariNifas = diffDays;
+            
+            document.getElementById('form-page').classList.add('hidden');
+            document.getElementById('kf-page').classList.remove('hidden');
+            
+            // Update durasi nifas
+            document.getElementById('durasi-nifas').innerHTML = `
+                <h3>Informasi Masa Nifas Anda</h3>
+                <p><strong>Nama:</strong> ${nama}</p>
+                <p><strong>Tanggal Persalinan:</strong> ${new Date(tanggalPersalinan).toLocaleDateString('id-ID')}</p>
+                <p><strong>Lama Nifas:</strong> ${diffDays} hari</p>
+                <p><strong>Status:</strong> ${diffDays <= 42 ? 'Masih dalam masa nifas' : 'Masa nifas sudah berakhir'}</p>
+            `;
+        }
+
+        function selectKF() {
+            const selectedKF = document.querySelector('input[name="kf"]:checked');
+            if (!selectedKF) {
+                alert('Mohon pilih kunjungan nifas yang sesuai!');
+                return;
+            }
+            
+            userData.kf = selectedKF.value;
+            currentQuestions = questions[selectedKF.value];
+            
+            document.getElementById('kf-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            
+            generateQuestionnaire();
+        }
+
+        function generateQuestionnaire() {
+            const questionnaire = document.getElementById('questionnaire');
+            questionnaire.innerHTML = '';
+            
+            currentQuestions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h4>${index + 1}. ${question}</h4>
+                    <div class="question-options">
+                        <div class="option">
+                            <input type="radio" id="q${index}_ya" name="question_${index}" value="Ya">
+                            <label for="q${index}_ya">Ya</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q${index}_tidak" name="question_${index}" value="Tidak">
+                            <label for="q${index}_tidak">Tidak</label>
+                        </div>
+                    </div>
+                `;
+                questionnaire.appendChild(questionDiv);
+            });
+            
+            document.getElementById('submit-btn').style.display = 'block';
+            updateProgress(50);
+        }
+
+        function submitQuestionnaire() {
+            answers = {};
+            let allAnswered = true;
+            
+            currentQuestions.forEach((question, index) => {
+                const answer = document.querySelector(`input[name="question_${index}"]:checked`);
+                if (answer) {
+                    answers[question] = answer.value;
+                } else {
+                    allAnswered = false;
+                }
+            });
+            
+            if (!allAnswered) {
+                alert('Mohon jawab semua pertanyaan!');
+                return;
+            }
+            
+            updateProgress(100);
+            showResults();
+        }
+
+        function showResults() {
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('results-page').classList.remove('hidden');
+            
+            const resultsContent = document.getElementById('results-content');
+            let riskScore = 0;
+            let recommendations = [];
+            let analysisHTML = '<div class="result-section"><h3>Analisis Hasil Pemeriksaan</h3>';
+            
+            // Analisis setiap jawaban
+            Object.entries(answers).forEach(([question, answer]) => {
+                let analysis = '';
+                let isRisk = false;
+                
+                if (answer === 'Ya') {
+                    if (question.includes('perdarahan') || question.includes('darah keluar sangat banyak')) {
+                        analysis = 'PERINGATAN: Perdarahan berlebihan memerlukan perhatian medis segera.';
+                        isRisk = true;
+                        riskScore += 3;
+                        recommendations.push('Segera konsultasi ke bidan atau dokter');
+                    } else if (question.includes('demam') || question.includes('menggigil')) {
+                        analysis = 'PERHATIAN: Demam bisa menandakan infeksi. Pantau suhu tubuh dan konsultasi jika berlanjut.';
+                        isRisk = true;
+                        riskScore += 2;
+                        recommendations.push('Monitor suhu tubuh, konsultasi jika demam >38°C');
+                    } else if (question.includes('berbau')) {
+                        analysis = 'PERHATIAN: Bau tidak normal pada darah nifas bisa menandakan infeksi.';
+                        isRisk = true;
+                        riskScore += 2;
+                        recommendations.push('Jaga kebersihan area kewanitaan, konsultasi ke tenaga kesehatan');
+                    } else if (question.includes('nyeri hebat')) {
+                        analysis = 'PERHATIAN: Nyeri hebat yang tidak wajar perlu diperiksa untuk memastikan tidak ada komplikasi.';
+                        isRisk = true;
+                        riskScore += 2;
+                        recommendations.push('Istirahat cukup, kompres hangat, konsultasi jika nyeri tidak berkurang');
+                    } else if (question.includes('pusing') || question.includes('lemas') || question.includes('berdebar')) {
+                        analysis = 'PERHATIAN: Gejala ini bisa menandakan anemia atau kelelahan berlebihan.';
+                        isRisk = true;
+                        riskScore += 1;
+                        recommendations.push('Perbanyak istirahat, konsumsi makanan bergizi, periksa kadar Hb');
+                    } else if (question.includes('sedih') || question.includes('menangis') || question.includes('cemas')) {
+                        analysis = 'PERHATIAN: Kondisi emosional ini normal dalam batas tertentu, namun perlu dipantau untuk mencegah depresi postpartum.';
+                        isRisk = true;
+                        riskScore += 1;
+                        recommendations.push('Cari dukungan dari keluarga, konsultasi psikolog jika berlanjut');
+                    } else if (question.includes('ASI') || question.includes('menyusui')) {
+                        analysis = 'INFO: Masalah menyusui umum terjadi. Dengan teknik yang benar dan dukungan, bisa diatasi.';
+                        riskScore += 1;
+                        recommendations.push('Konsultasi konselor laktasi, perbaiki teknik menyusui');
+                    } else {
+                        analysis = 'PERHATIAN: Keluhan ini perlu mendapat perhatian dan pemantauan.';
+                        riskScore += 1;
+                        recommendations.push('Pantau kondisi dan konsultasi jika memburuk');
+                    }
+                } else {
+                    analysis = 'BAIK: Tidak ada masalah pada aspek ini. Pertahankan kondisi baik.';
+                }
+                
+                const riskClass = isRisk ? 'warning' : 'safe';
+                analysisHTML += `
+                    <div class="result-item">
+                        <strong>Q:</strong> ${question}<br>
+                        <strong>Jawaban:</strong> ${answer}<br>
+                        <div class="${riskClass}" style="margin-top: 10px; padding: 10px; border-radius: 8px;">
+                            ${analysis}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            analysisHTML += '</div>';
+            
+            // Kesimpulan dan rekomendasi
+            let conclusion = '';
+            let conclusionClass = '';
+            
+            if (riskScore >= 8) {
+                conclusion = 'PERHATIAN TINGGI: Beberapa gejala menunjukkan risiko komplikasi. Segera konsultasi ke tenaga kesehatan!';
+                conclusionClass = 'warning';
+            } else if (riskScore >= 4) {
+                conclusion = 'PERHATIAN SEDANG: Ada beberapa keluhan yang perlu dipantau. Disarankan konsultasi ke bidan atau dokter.';
+                conclusionClass = 'warning';
+            } else {
+                conclusion = 'KONDISI BAIK: Secara keseluruhan kondisi Anda baik. Tetap jaga kesehatan dan lakukan kontrol rutin.';
+                conclusionClass = 'safe';
+            }
+            
+            const recommendationsHTML = `
+                <div class="${conclusionClass}">
+                    <h3>Kesimpulan:</h3>
+                    <p>${conclusion}</p>
+                    <h4>Rekomendasi:</h4>
+                    <ul>
+                        ${recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                        <li>Lakukan kontrol nifas sesuai jadwal</li>
+                        <li>Konsumsi makanan bergizi dan istirahat cukup</li>
+                        <li>Jaga kebersihan diri dan area kewanitaan</li>
+                        <li>Minta dukungan keluarga dalam merawat bayi</li>
+                    </ul>
+                </div>
+            `;
+            
+            resultsContent.innerHTML = analysisHTML + recommendationsHTML;
+            
+            // Tampilkan quote motivasi
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            document.getElementById('motivational-quote').innerHTML = `
+                <h3>💝 Pesan Motivasi</h3>
+                <p>"${randomQuote}"</p>
+            `;
+            
+            // Generate data untuk admin
+            generateAdminData(riskScore, conclusion);
+        }
+
+        function generateAdminData(riskScore, conclusion) {
+            const timestamp = new Date().toLocaleString('id-ID');
+            const adminData = `
+=== LAPORAN MONITORING IBU NIFAS ===
+Tanggal Pemeriksaan: ${timestamp}
+Email Tujuan: hariantipertiwi6@gmail.com
+
+INFORMASI PASIEN:
+- Nama: ${userData.nama}
+- Tanggal Persalinan: ${new Date(userData.tanggalPersalinan).toLocaleDateString('id-ID')}
+- Lama Nifas: ${userData.hariNifas} hari
+- Kunjungan: ${userData.kf}
+
+HASIL PEMERIKSAAN:
+${Object.entries(answers).map(([q, a]) => `- ${q}: ${a}`).join('\n')}
+
+ANALISIS:
+- Skor Risiko: ${riskScore}
+- Kesimpulan: ${conclusion}
+
+STATUS: ${riskScore >= 8 ? 'PERLU PERHATIAN SEGERA' : riskScore >= 4 ? 'PERLU PEMANTAUAN' : 'KONDISI BAIK'}
+
+=== END REPORT ===
+            `;
+            
+            document.getElementById('export-data').textContent = adminData;
+            document.getElementById('admin-panel').classList.remove('hidden');
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Show selected tab
+            document.querySelector(`#${tabName}-tab`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progress').style.width = percent + '%';
+        }
+
+        function finishSession() {
+            if (confirm('Terima kasih telah menggunakan aplikasi monitoring ibu nifas. Apakah Anda ingin mengulang pemeriksaan?')) {
+                location.reload();
+            }
+        }
+
+        function copyToClipboard() {
+            const exportData = document.getElementById('export-data');
+            navigator.clipboard.writeText(exportData.textContent).then(() => {
+                alert('Data berhasil disalin! Anda dapat mengirimkannya ke hariantipertiwi6@gmail.com');
+            }).catch(() => {
+                // Fallback untuk browser yang tidak mendukung clipboard API
+                exportData.select();
+                document.execCommand('copy');
+                alert('Data berhasil disalin! Anda dapat mengirimkannya ke hariantipertiwi6@gmail.com');
+            });
+        }
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set maximum date for birth date (today)
+            document.getElementById('tanggal-persalinan').max = new Date().toISOString().split('T')[0];
+            
+            // Set minimum date (3 months ago)
+            const threeMonthsAgo = new Date();
+            threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+            document.getElementById('tanggal-persalinan').min = threeMonthsAgo.toISOString().split('T')[0];
+        });
+
+        // Tambahan fungsi untuk responsive design
+        window.addEventListener('resize', function() {
+            if (window.innerWidth <= 768) {
+                document.body.style.padding = '10px';
+            } else {
+                document.body.style.padding = '20px';
+            }
+        });
+
+        // Service Worker untuk PWA (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Registrasi service worker bisa ditambahkan di sini
+                console.log('Aplikasi siap untuk instalasi PWA');
+            });
+        }
+
+        // Function untuk ekspor data ke format yang lebih terstruktur
+        function exportToJSON() {
+            const exportData = {
+                timestamp: new Date().toISOString(),
+                userData: userData,
+                answers: answers,
+                metadata: {
+                    appVersion: '1.0',
+                    platform: navigator.platform,
+                    userAgent: navigator.userAgent
+                }
+            };
+            
+            const jsonString = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `monitoring_nifas_${userData.nama.replace(/\s+/g, '_')}_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
